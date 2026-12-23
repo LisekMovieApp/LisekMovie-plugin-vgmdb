@@ -17,6 +17,11 @@
 //! lookup (titles, catalog number, release date, cover, tracklist), artist
 //! lookup.
 
+#![cfg_attr(
+    not(test),
+    warn(clippy::unwrap_used, clippy::expect_used, clippy::panic)
+)]
+
 use async_trait::async_trait;
 use lisek_plugin_api::{
     MediaKind, MetadataProvider, MovieQuery, ProviderCandidate, ProviderError, ProviderMatch,
